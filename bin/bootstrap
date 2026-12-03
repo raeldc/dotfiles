@@ -29,6 +29,9 @@ step "Homebrew packages (taps + formulae)"
 if [[ "$os" == "Darwin" ]]; then
   step "Homebrew casks"
   "$repo_dir/bin/brew-install" --casks
+elif [[ "$os" == "Linux" ]]; then
+  step "Rex personal server"
+  "$repo_dir/bin/rex-install"
 fi
 
 step "Node + npm globals"

@@ -119,6 +119,10 @@ install_casks() {
   installed="$(brew list --cask 2>/dev/null || true)"
   while IFS= read -r line; do
     list_contains "$installed" "$line" && continue
+    # Rex can install and update its app independently of Homebrew.
+    if [[ "$line" == rex-app && -x "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ]]; then
+      continue
+    fi
     casks+=("$line")
   done < <(read_manifest casks)
   if [[ ${#casks[@]} -eq 0 ]]; then

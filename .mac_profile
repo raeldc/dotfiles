@@ -13,6 +13,9 @@ fi
 # Unversioned Homebrew python (Intel)
 dotfiles_path_prepend /usr/local/opt/python/libexec/bin
 
+# The Rex app bundles both its personal server and the matching CLI.
+dotfiles_path_prepend "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+
 # iTerm2 shell integration (zsh only)
 if [ -n "${ZSH_VERSION:-}" ] && [ -e "$HOME/.iterm2_shell_integration.zsh" ]; then
   # shellcheck source=/dev/null

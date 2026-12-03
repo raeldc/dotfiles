@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Install Superlogical Rex for this Linux account using its stable release.
+set -euo pipefail
+
+[[ "$(uname -s)" == Linux ]] || exit 0
+
+rex_bin="$HOME/.local/bin/rex"
+if [[ ! -e "$rex_bin" && ! -L "$rex_bin" ]]; then
+  installer="$(mktemp)"
+  trap 'rm -f "$installer"' EXIT
+  curl --proto '=https' -fsSL https://pkgs.superlogical.com/rex/install.sh -o "$installer"
+  sh "$installer" --user --channel stable
+fi
+
+version="$("$rex_bin" version 2>/dev/null || true)"
+if [[ "$version" != rex\ *$'\n'*api:\ revision\ * ]]; then
+  echo "rex-install: $rex_bin is not a working Superlogical Rex binary" >&2
+  exit 1
+fi
+
+# The vendor installer also sets this up on the first run. Retry on later
+# runs if systemd was unavailable or its user socket could not be enabled.
+if [[ -d /run/systemd/system ]] && ! systemctl --user is-enabled --quiet rex.socket; then
+  "$rex_bin" server install
+fi
