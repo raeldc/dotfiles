@@ -26,6 +26,11 @@ has a local file there, `bin/sync` backs it up before linking the repo version.
 Configure shared bindings here rather than in the Mac app's shortcut editor:
 app overrides take precedence over Lua.
 
+These Herdr shortcuts work without a prefix: **Option+H/J/K/L** focuses the
+pane left/down/up/right; **Option+[** and **Option+]** switch to the previous
+and next Rex tab. In Neovim, use **Tab** and **Shift+Tab** for the next and
+previous buffer.
+
 Press **Ctrl+B**, then the listed key:
 
 | Keys after prefix | Rex action |
@@ -40,8 +45,8 @@ Press **Ctrl+B**, then the listed key:
 | `g`, `b`, `a`, `?` | Go to Anything, toggle sidebar, toggle activity, or open command palette |
 | `Ctrl+B` | Send one Ctrl+B to the terminal |
 
-Keep bare `Ctrl+S`, `Alt+[` / `Alt+]`, `Alt+Shift+H/J/K/L`, and `Alt+P` available
-to Neovim. If the Mac composes characters for Option instead of sending Alt,
+Keep bare `Tab` / `Shift+Tab`, `Ctrl+S`, `Alt+Shift+H/J/K/L`, and `Alt+P`
+available to Neovim. If the Mac composes characters for Option instead of sending Alt,
 set **Terminal → Keyboard → Option** to **Sends Alt**. Herdr-specific worktree,
 agent shortcuts, and Hunk review have no direct bindings in this keymap.
 

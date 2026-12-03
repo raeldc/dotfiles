@@ -2,7 +2,7 @@
 -- keys explicitly so client defaults (including macOS Option behavior) can't
 -- turn them into Rex commands or composed characters.
 for _, key in ipairs({
-	"ctrl+s", "alt+[", "alt+]", "alt+z",
+	"ctrl+s", "alt+z",
 	"alt+shift+h", "alt+shift+j", "alt+shift+k", "alt+shift+l",
 	"alt+b", "alt+shift+b", "alt+p", "alt+shift+p", "shift+space",
 }) do
@@ -17,6 +17,8 @@ rex.bind("ctrl+b>shift+t", "client.tab.rename")
 rex.bind("ctrl+b>,", "client.tab.rename")
 rex.bind("ctrl+b>p", "client.tab.previous")
 rex.bind("ctrl+b>n", "client.tab.next")
+rex.bind("alt+[", "client.tab.previous")
+rex.bind("alt+]", "client.tab.next")
 rex.bind("ctrl+b>shift+x", "client.tab.close")
 
 -- Panes
@@ -27,6 +29,7 @@ rex.bind("resize/enter", "client.mode.exit")
 for key, direction in pairs(directions) do
 	rex.bind("ctrl+b>" .. key, "pane.focus", { direction = direction, wrap = false })
 	rex.bind("ctrl+b>" .. direction, "pane.focus", { direction = direction, wrap = false })
+	rex.bind("alt+" .. key, "pane.focus", { direction = direction, wrap = false })
 	rex.bind("resize/" .. key, "pane.resize", { direction = direction })
 	rex.bind("resize/" .. direction, "pane.resize", { direction = direction })
 end
