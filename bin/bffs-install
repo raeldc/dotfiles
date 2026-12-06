@@ -7,10 +7,10 @@ install_dir="$HOME/.bffs/bin"
 binary="$install_dir/bffs"
 
 case "$(uname -s):$(uname -m)" in
-  Darwin:x86_64) platform="darwin_amd64"; checksum="b2a33850443a0555cdf263c66b44932621ef706fe63272a27b0e57d5a0ea928a" ;;
-  Darwin:arm64) platform="darwin_arm64"; checksum="1606a6ad61f9524e776c90d4f88fa733e72331546162776e6552b166649678b2" ;;
-  Linux:x86_64) platform="linux_amd64"; checksum="8d506b08489c56e8e775332da259e139fb29456ccbec5dbf35d1b7f09681becb" ;;
-  Linux:aarch64|Linux:arm64) platform="linux_arm64"; checksum="eea6da3810eb58600a2c5b294c28a92b968a4819a5855b19cf9da92f111d1c29" ;;
+  Darwin:x86_64) platform="darwin_amd64"; checksum="3fa1f56ef5d290a116503dd49be3bef92eefa70760dbc37110d2fafab60f2ccf" ;;
+  Darwin:arm64) platform="darwin_arm64"; checksum="474077c157ab8c476588e973072b6a68b7d2a529ca634b41699c5975f5d856ab" ;;
+  Linux:x86_64) platform="linux_amd64"; checksum="f9cb79aee6734a278c7288fd1242de239ae6a8937adf358be4b071f3876f41da" ;;
+  Linux:aarch64|Linux:arm64) platform="linux_arm64"; checksum="7b84e8744b6eb8dd62d40cb8458ee8ae21545759ab99415ba87dba660df5636e" ;;
   *) echo "bffs-install: unsupported platform: $(uname -s) $(uname -m)" >&2; exit 1 ;;
 esac
 
