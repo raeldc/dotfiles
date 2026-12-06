@@ -26,29 +26,34 @@ has a local file there, `bin/sync` backs it up before linking the repo version.
 Configure shared bindings here rather than in the Mac app's shortcut editor:
 app overrides take precedence over Lua.
 
-These Herdr shortcuts work without a prefix: **Option+H/J/K/L** focuses the
-pane left/down/up/right; **Option+[** and **Option+]** switch to the previous
-and next Rex tab. In Neovim, use **Tab** and **Shift+Tab** for the next and
-previous buffer.
+These shortcuts work without a prefix:
+
+| Keys | Rex action |
+| --- | --- |
+| `Option+H/J/K/L` | Focus the pane left/down/up/right (as in Herdr) |
+| `Option+[` / `Option+]` or `Option+Shift+J` / `Option+Shift+K` | Previous / next tab |
+| `Cmd+Shift+[` / `Cmd+Shift+]` | Previous / next session |
 
 Press **Ctrl+B**, then the listed key:
 
 | Keys after prefix | Rex action |
 | --- | --- |
 | `h/j/k/l` or arrows; `Tab` / `Shift+Tab` | Focus a pane; cycle forward / backward |
-| `v` or `%`; `-` or `"` | Split right; split down |
+| `Shift+H/J/K/L` | Move the focused pane left/down/up/right |
+| `v`; `-` or `"` | Split right; split down |
 | `r`; then `h/j/k/l` or arrows | Resize until Enter or Escape |
-| `z`, `x`, `Shift+P`, `e` | Zoom, close, or rename pane; enter scrollback copy mode |
+| `z`, `x`, `Shift+P`, `[` | Zoom, close, or rename pane; enter scrollback copy mode |
 | `c`, `p/n`, `1–9`, `Shift+T` or `,`, `Shift+X` | New, previous/next, select, rename, or close tab |
 | `w`, `Shift+N`, `Shift+W`, `Shift+D` | Pick, create, rename, or close a session |
-| `Shift+K/J`, `Shift+1–9` | Previous/next session; select by active server order |
+| `Option+K/J`, `Shift+1–9` | Previous/next session; select by active server order |
 | `g`, `b`, `a`, `?` | Go to Anything, toggle sidebar, toggle activity, or open command palette |
 | `Ctrl+B` | Send one Ctrl+B to the terminal |
 
-Keep bare `Tab` / `Shift+Tab`, `Ctrl+S`, `Alt+Shift+H/J/K/L`, and `Alt+P`
-available to Neovim. If the Mac composes characters for Option instead of sending Alt,
-set **Terminal → Keyboard → Option** to **Sends Alt**. Herdr-specific worktree,
-agent shortcuts, and Hunk review have no direct bindings in this keymap.
+In Neovim, use `Tab` / `Shift+Tab` for next/previous buffer and `Ctrl+W`,
+then `j` / `k` for down/up split focus. `Ctrl+S`, `Alt+Shift+H/L`, and `Alt+P`
+still go to Neovim. If the Mac composes characters for Option instead of sending
+Alt, set **Terminal → Keyboard → Option** to **Sends Alt**. Herdr-specific
+worktree, agent shortcuts, and Hunk review have no direct bindings in this keymap.
 
 ## Verify changes
 

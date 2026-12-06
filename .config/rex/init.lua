@@ -3,7 +3,7 @@
 -- turn them into Rex commands or composed characters.
 for _, key in ipairs({
 	"ctrl+s", "alt+z",
-	"alt+shift+h", "alt+shift+j", "alt+shift+k", "alt+shift+l",
+	"alt+shift+h", "alt+shift+l",
 	"alt+b", "alt+shift+b", "alt+p", "alt+shift+p", "shift+space",
 }) do
 	rex.bind(key, "pane.send_key", { key = key })
@@ -19,6 +19,8 @@ rex.bind("ctrl+b>p", "client.tab.previous")
 rex.bind("ctrl+b>n", "client.tab.next")
 rex.bind("alt+[", "client.tab.previous")
 rex.bind("alt+]", "client.tab.next")
+rex.bind("alt+shift+j", "client.tab.previous")
+rex.bind("alt+shift+k", "client.tab.next")
 rex.bind("ctrl+b>shift+x", "client.tab.close")
 
 -- Panes
@@ -30,6 +32,7 @@ for key, direction in pairs(directions) do
 	rex.bind("ctrl+b>" .. key, "pane.focus", { direction = direction, wrap = false })
 	rex.bind("ctrl+b>" .. direction, "pane.focus", { direction = direction, wrap = false })
 	rex.bind("alt+" .. key, "pane.focus", { direction = direction, wrap = false })
+	rex.bind("ctrl+b>shift+" .. key, "pane.move", { direction = direction })
 	rex.bind("resize/" .. key, "pane.resize", { direction = direction })
 	rex.bind("resize/" .. direction, "pane.resize", { direction = direction })
 end
@@ -37,22 +40,23 @@ rex.bind("ctrl+b>tab", "pane.focus_next")
 rex.bind("ctrl+b>o", "pane.focus_next")
 rex.bind("ctrl+b>shift+tab", "pane.focus_previous")
 rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
-rex.bind("ctrl+b>shift+5", "pane.split", { direction = "right" }) -- %
 rex.bind("ctrl+b>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>shift+'", "pane.split", { direction = "down" }) -- "
 rex.bind("ctrl+b>x", "pane.close")
 rex.bind("ctrl+b>shift+p", "pane.rename")
 rex.bind("ctrl+b>z", "pane.zoom")
-rex.bind("ctrl+b>e", "pane.copy_mode.enter")
+rex.bind("ctrl+b>[", "pane.copy_mode.enter")
 
 -- Herdr workspaces are Rex sessions. Numbering follows the active server's
--- session order. Keep previous/next behind the prefix for Neovim split keys.
+-- session order. Shift+5 is session 5 (also % on a US keyboard).
 rex.bind("ctrl+b>w", "session.switch")
 rex.bind("ctrl+b>shift+n", "session.new")
 rex.bind("ctrl+b>shift+w", "session.rename")
 rex.bind("ctrl+b>shift+d", "session.close")
-rex.bind("ctrl+b>shift+k", "session.previous")
-rex.bind("ctrl+b>shift+j", "session.next")
+rex.bind("ctrl+b>alt+k", "session.previous")
+rex.bind("ctrl+b>alt+j", "session.next")
+rex.bind("cmd+shift+[", "session.previous")
+rex.bind("cmd+shift+]", "session.next")
 rex.action {
 	name = "select_session_by_index",
 	title = "Go to Session by Number",
