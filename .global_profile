@@ -134,7 +134,7 @@ if command -v atuin >/dev/null 2>&1; then
 fi
 
 # aliases
-command -v eza >/dev/null 2>&1 && alias ls='eza --color=always --icons=always --no-time --no-permissions --no-user'
+command -v eza >/dev/null 2>&1 && alias ls='eza --color=always --icons=always'
 alias lzd='lazydocker'
 alias fvim='nvim $(fzf -m --preview="bat --color=always {}")'
 # alias vim='nvim'
