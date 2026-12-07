@@ -101,8 +101,12 @@ pane labeled `@agent-billie`.
 
 Keep focus where it is unless asked to switch. Read the new pane to verify the
 agent is ready before briefing it. Give it the task, path and branch, scope,
-what success looks like, and how to report completion or a blocker. Check the
-target before typing; never submit over someone else's unfinished input.
+what success looks like, and how to report completion or a blocker. Write the
+brief as if the user sent it directly: use first person for their intent
+and direct instructions for the task. Don't call the user "the operator" or
+refer to them in the third person. For example: "Review my Billing changes
+for regressions and report what you find in this tab."
+Check the target before typing; never submit over someone else's unfinished input.
 Confirm the brief was received before claiming the agent is working. If the
 work continues independently, report how to find the agent and return.
 
