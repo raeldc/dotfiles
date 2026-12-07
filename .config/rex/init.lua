@@ -3,7 +3,6 @@
 -- turn them into Rex commands or composed characters.
 for _, key in ipairs({
 	"ctrl+s", "alt+z",
-	"alt+shift+h", "alt+shift+l",
 	"alt+b", "alt+shift+b", "alt+p", "alt+shift+p", "shift+space",
 }) do
 	rex.bind(key, "pane.send_key", { key = key })
@@ -55,8 +54,8 @@ rex.bind("ctrl+b>shift+w", "session.rename")
 rex.bind("ctrl+b>shift+d", "session.close")
 rex.bind("ctrl+b>alt+k", "session.previous")
 rex.bind("ctrl+b>alt+j", "session.next")
-rex.bind("cmd+shift+[", "session.previous")
-rex.bind("cmd+shift+]", "session.next")
+rex.bind("alt+shift+h", "session.previous")
+rex.bind("alt+shift+l", "session.next")
 rex.action {
 	name = "select_session_by_index",
 	title = "Go to Session by Number",
@@ -75,7 +74,12 @@ for index = 1, 9 do
 	rex.bind("ctrl+b>shift+" .. index, "select_session_by_index", { index = index })
 end
 
+-- Hosts
+rex.bind("cmd+shift+[", "client.host.switch")
+rex.bind("cmd+shift+]", "client.host.switch")
+
 rex.bind("ctrl+b>g", "pane.go_to")
+rex.bind("cmd+s", "client.sidebar.toggle")
 rex.bind("ctrl+b>b", "client.sidebar.toggle")
 rex.bind("ctrl+b>a", "client.sidebar.activity.toggle")
 rex.bind("ctrl+b>shift+/", "client.palette.toggle")

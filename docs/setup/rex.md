@@ -32,7 +32,13 @@ These shortcuts work without a prefix:
 | --- | --- |
 | `Option+H/J/K/L` | Focus the pane left/down/up/right (as in Herdr) |
 | `Option+[` / `Option+]` or `Option+Shift+K` / `Option+Shift+J` | Previous / next tab |
-| `Cmd+Shift+[` / `Cmd+Shift+]` | Previous / next session |
+| `Option+Shift+H` / `Option+Shift+L` | Previous / next session |
+| `Cmd+Shift+[` or `Cmd+Shift+]` | Open Switch Host |
+| `Cmd+S` | Toggle the sidebar |
+
+For Vim-style picker navigation on the Mac, enable **Settings → Interface →
+Keyboard and Trackpad → Vim motions in list search fields**. `Ctrl+J` moves
+the highlight down and `Ctrl+K` moves it up.
 
 Press **Ctrl+B**, then the listed key:
 
@@ -50,8 +56,8 @@ Press **Ctrl+B**, then the listed key:
 | `Ctrl+B` | Send one Ctrl+B to the terminal |
 
 In Neovim, use `Tab` / `Shift+Tab` for next/previous buffer and `Ctrl+W`,
-then `j` / `k` for down/up split focus. `Ctrl+S`, `Alt+Shift+H/L`, and `Alt+P`
-still go to Neovim. If the Mac composes characters for Option instead of sending
+then `h/j/k/l` for split focus. `Ctrl+S` and `Alt+P` still go to Neovim.
+If the Mac composes characters for Option instead of sending
 Alt, set **Terminal → Keyboard → Option** to **Sends Alt**. Herdr-specific
 worktree, agent shortcuts, and Hunk review have no direct bindings in this keymap.
 
