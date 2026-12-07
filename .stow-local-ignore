@@ -13,7 +13,8 @@
 opencode\.json
 \.local
 
-.*\.md
+# Stow the orchestrator directly for clients that discover ~/.agents/skills.
+^/(?!\.agents/skills/orchestrator/).*\.md$
 activities
 bin
 config\.template\.toml
