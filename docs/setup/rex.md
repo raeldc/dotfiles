@@ -31,7 +31,7 @@ These shortcuts work without a prefix:
 | Keys | Rex action |
 | --- | --- |
 | `Option+H/J/K/L` | Focus the pane left/down/up/right (as in Herdr) |
-| `Option+[` / `Option+]` or `Option+Shift+J` / `Option+Shift+K` | Previous / next tab |
+| `Option+[` / `Option+]` or `Option+Shift+K` / `Option+Shift+J` | Previous / next tab |
 | `Cmd+Shift+[` / `Cmd+Shift+]` | Previous / next session |
 
 Press **Ctrl+B**, then the listed key:

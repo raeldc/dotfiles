@@ -19,8 +19,8 @@ rex.bind("ctrl+b>p", "client.tab.previous")
 rex.bind("ctrl+b>n", "client.tab.next")
 rex.bind("alt+[", "client.tab.previous")
 rex.bind("alt+]", "client.tab.next")
-rex.bind("alt+shift+j", "client.tab.previous")
-rex.bind("alt+shift+k", "client.tab.next")
+rex.bind("alt+shift+j", "client.tab.next")
+rex.bind("alt+shift+k", "client.tab.previous")
 rex.bind("ctrl+b>shift+x", "client.tab.close")
 
 -- Panes
