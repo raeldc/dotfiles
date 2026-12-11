@@ -93,6 +93,10 @@ if [ -x "$repo_dir/bin/activities" ]; then
   # Don't let one failing activity abort the whole sync (manifests are already
   # applied by this point); surface it and continue to the pending report.
   DOTFILES_AGENT=sync "$repo_dir/bin/activities" run || echo "some activities failed — see above" >&2
+  step "Optional machine-specific activities"
+  # Optional activities never auto-run: sync asks the operator about each one
+  # on an interactive terminal, or lists them for the agent to ask about.
+  DOTFILES_AGENT=sync "$repo_dir/bin/activities" ask
   pending="$("$repo_dir/bin/activities" list --pending | wc -l | tr -d ' ')"
   if [ "$pending" != "0" ]; then
     echo "$pending activity(ies) pending — review with: bin/activities list --pending"

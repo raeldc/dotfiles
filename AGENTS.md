@@ -161,7 +161,12 @@ System changes are tracked as activities — migration-like units that agents ex
 - **Per-agent journal**: `~/.local/state/dotfiles/journal/<agent>.md` (local only, chmod 600). Agents never edit another agent's journal.
 
 Each activity file has front matter — `id`, `kind: deterministic | inferential`,
-`platform: global | mac | linux`, and for deterministic ones a single-line `run:` command — plus
+`platform: global | mac | linux`, an optional `hosts:` list of comma-separated
+short hostnames for activities that only apply to named machines (e.g.
+`hosts: debby` — such activities never appear pending elsewhere), an optional
+`optional: true` marking a per-machine decision (`bin/sync` asks the operator
+about each pending one on the machine being synced — they are never auto-run),
+and for deterministic ones a single-line `run:` command — plus
 a prose body explaining intent for inference. The `id` must equal the filename (without `.md`).
 
 Manifest vs. activities — pick the right tool:
@@ -186,7 +191,9 @@ Rules for agents:
   `inferential` only when the steps can't be scripted, and put instructions in the body.
 - When the operator says "sync": run `bin/sync`, then process what's left with
   `bin/activities list --pending` — for each inferential activity, adapt it to this platform
-  or mark `skipped` with a reason.
+  or mark `skipped` with a reason. For each pending optional activity, ask the operator
+  whether to apply it **on this machine**: if no, mark `skipped` with the reason; if yes,
+  execute it (deterministic: `bin/activities run <id>`; inferential: adapt its body).
 - After a sync, explicitly surface every action the operator still needs to take. Include shell
   reloads needed to activate newly installed shell integrations, pending/manual activities,
   warnings that require a decision, and any failed or skipped work. If nothing remains, say so.

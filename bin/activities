@@ -23,7 +23,11 @@ Usage: bin/activities <command> [args]
 Commands:
   list [--pending]            List activities with this machine's status
   show <id>                   Show an activity and its status
-  run                         Run pending deterministic activities (this platform)
+  run [id]                    Run pending deterministic activities (this
+                              platform), or one specific activity by id.
+                              Optional activities are never auto-run.
+  ask                         Ask the operator about each pending optional
+                              (machine-specific) activity on this machine
   mark <id> <status> [note]   Record done | skipped | failed for this machine
                               (set agent identity via DOTFILES_AGENT=<name>)
 
@@ -90,12 +94,24 @@ PY
   } >> "$journal"
 }
 
-applies_here() { # applies_here <platform-field>
-  [ "$1" = "global" ] || [ "$1" = "$platform" ]
+# applies_here <platform-field> [hosts-field] — is this activity for this
+# machine? `hosts` is optional, comma-separated short hostnames; when present,
+# the activity only applies to those machines regardless of platform.
+applies_here() {
+  [ "$1" = "global" ] || [ "$1" = "$platform" ] || return 1
+  local hosts="${2:-}" short h
+  [ -n "$hosts" ] || return 0
+  hosts="${hosts// /}"  # tolerate "debby, bunny"
+  short="$(hostname -s)"
+  local IFS=','
+  for h in $hosts; do
+    [ "$h" = "$short" ] && return 0
+  done
+  return 1
 }
 
 cmd_list() {
-  local only_pending="${1:-}" f id kind plat status
+  local only_pending="${1:-}" f id kind plat hosts status opt
   [ -d "$activities_dir" ] || { echo "No activities directory"; exit 0; }
   for f in "$activities_dir"/*.md; do
     [ -e "$f" ] || continue
@@ -103,6 +119,7 @@ cmd_list() {
     kind="$(read_meta "$f" kind)"
     plat="$(read_meta "$f" platform)"
     [ -z "$plat" ] && plat="global"
+    hosts="$(read_meta "$f" hosts)"
     status="pending"
     if [ -f "$done_dir/$id.json" ]; then
       status="$(marker_status "$id")"
@@ -110,9 +127,16 @@ cmd_list() {
     fi
     if [ "$only_pending" = "--pending" ]; then
       [ "$status" = "pending" ] || continue
-      applies_here "$plat" || continue
+      applies_here "$plat" "$hosts" || continue
     fi
-    printf '%-28s %-14s %-7s %s\n' "$id" "$kind" "$plat" "$status"
+    if [ -n "$hosts" ]; then
+      plat="$plat:$hosts"
+    fi
+    opt=""
+    if [ "$status" = "pending" ] && [ "$(read_meta "$f" optional)" = "true" ]; then
+      opt=" (optional)"
+    fi
+    printf '%-28s %-14s %-7s %s\n' "$id" "$kind" "$plat" "${status}${opt}"
   done
 }
 
@@ -133,7 +157,7 @@ cmd_show() {
 }
 
 cmd_run() {
-  local f id kind plat run_cmd failures=0
+  local only_id="${1:-}" f id kind plat hosts run_cmd ran=0 failures=0
   [ -d "$activities_dir" ] || exit 0
   for f in "$activities_dir"/*.md; do
     [ -e "$f" ] || continue
@@ -141,9 +165,15 @@ cmd_run() {
     kind="$(read_meta "$f" kind)"
     plat="$(read_meta "$f" platform)"
     [ -z "$plat" ] && plat="global"
+    hosts="$(read_meta "$f" hosts)"
     [ "$kind" = "deterministic" ] || continue
+    if [ -n "$only_id" ]; then
+      [ "$id" = "$only_id" ] || continue
+    elif [ "$(read_meta "$f" optional)" = "true" ]; then
+      continue  # optional activities need an explicit operator decision (ask)
+    fi
     [ -f "$done_dir/$id.json" ] && continue
-    applies_here "$plat" || continue
+    applies_here "$plat" "$hosts" || continue
     run_cmd="$(read_meta "$f" run)"
     if [ -z "$run_cmd" ]; then
       echo "ERROR: $id is deterministic but has no run command" >&2
@@ -151,6 +181,7 @@ cmd_run() {
       continue
     fi
     echo "Running $id"
+    ran=1
     if (cd "$repo_dir" && bash -c "$run_cmd"); then
       mark "$id" "done" "deterministic run"
     else
@@ -158,7 +189,46 @@ cmd_run() {
       failures=$((failures + 1))
     fi
   done
+  if [ -n "$only_id" ] && [ "$ran" -eq 0 ] && [ "$failures" -eq 0 ]; then
+    echo "Nothing to run for $only_id (not a pending deterministic activity on this platform)" >&2
+    exit 1
+  fi
   [ "$failures" -eq 0 ] || exit 1
+}
+
+# cmd_ask — surface each pending optional activity as a per-machine decision.
+# Interactive stdin: prompt the operator and record declines. Non-interactive
+# (agents): list them so the agent can ask via its own tooling.
+cmd_ask() {
+  local f id plat hosts answer found=0
+  [ -d "$activities_dir" ] || exit 0
+  for f in "$activities_dir"/*.md; do
+    [ -e "$f" ] || continue
+    id="$(basename "$f" .md)"
+    [ "$(read_meta "$f" optional)" = "true" ] || continue
+    [ -f "$done_dir/$id.json" ] && continue
+    plat="$(read_meta "$f" platform)"
+    [ -z "$plat" ] && plat="global"
+    hosts="$(read_meta "$f" hosts)"
+    applies_here "$plat" "$hosts" || continue
+    found=1
+    if [ -t 0 ]; then
+      printf 'Apply %s on this machine (%s)? [y/N] ' "$id" "$(hostname -s)"
+      read -r answer
+      case "$answer" in
+        y*|Y*)
+          echo "  yes — execute it now (bin/activities show $id)"
+          ;;
+        *)
+          mark "$id" "skipped" "declined by operator at sync"
+          echo "  skipped on this machine"
+          ;;
+      esac
+    else
+      echo "Optional activity needs an operator decision: $id — apply on this machine? (bin/activities show $id)"
+    fi
+  done
+  [ "$found" -eq 0 ] && echo "No optional activities pending."
 }
 
 cmd_mark() {
@@ -182,7 +252,8 @@ cmd_mark() {
 case "${1:-}" in
   list) shift; cmd_list "${1:-}" ;;
   show) shift; cmd_show "${1:-}" ;;
-  run) cmd_run ;;
+  run) shift; cmd_run "${1:-}" ;;
+  ask) cmd_ask ;;
   mark) shift; cmd_mark "${1:-}" "${2:-}" "${3:-}" ;;
   -h|--help|*) usage; exit 1 ;;
 esac
