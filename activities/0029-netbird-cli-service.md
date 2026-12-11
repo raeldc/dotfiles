@@ -2,9 +2,16 @@
 id: 0029-netbird-cli-service
 kind: inferential
 platform: linux
+optional: true
 ---
 
 # NetBird CLI + system service
+
+**Optional** — a per-machine decision made at sync time (`optional: true`).
+NetBird is only wanted on machines that need the work VPN; `bin/sync` asks the
+operator whether to apply it on the machine being synced. The brew CLI installs
+everywhere (`manifests/homebrew.json`); the daemon service and registration
+below apply only where the operator opts in.
 
 The manifest installs the `netbirdio/tap/netbird` CLI on Linux (added in
 `manifests/homebrew.json`). The CLI alone is not enough: `netbird up` talks to a
